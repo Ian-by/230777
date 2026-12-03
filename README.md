@@ -1,100 +1,38 @@
-# 230777
-#include <stdio.h>
-#include <unistd.h> // For sleep() function
+# PatoTech Systems Website
 
-// Function to simulate traffic light sequence using a for loop
-void trafficLightForLoop(int cycles) {
-    printf("Simulating traffic lights using FOR loop (%d cycles):\n", cycles);
-    
-    for (int i = 0; i < cycles; i++) {
-        printf("\nCycle %d:\n", i + 1);
-        
-        // Red light
-        printf("RED - Stop\n");
-        sleep(3); // Wait for 3 seconds
-        
-        // Red + Yellow (prepare to go)
-        printf("RED + YELLOW - Prepare to go\n");
-        sleep(1);
-        
-        // Green light
-        printf("GREEN - Go\n");
-        sleep(4);
-        
-        // Yellow light (prepare to stop)
-        printf("YELLOW - Prepare to stop\n");
-        sleep(2);
-    }
-}
+Responsive business website for PatoTech Systems, Nyeri, Kenya.
 
-// Function to simulate traffic light sequence using a while loop
-void trafficLightWhileLoop(int cycles) {
-    printf("\nSimulating traffic lights using WHILE loop (%d cycles):\n", cycles);
-    
-    int count = 0;
-    while (count < cycles) {
-        printf("\nCycle %d:\n", count + 1);
-        
-        // Red light
-        printf("RED - Stop\n");
-        sleep(3);
-        
-        // Red + Yellow
-        printf("RED + YELLOW - Prepare to go\n");
-        sleep(1);
-        
-        // Green light
-        printf("GREEN - Go\n");
-        sleep(4);
-        
-        // Yellow light
-        printf("YELLOW - Prepare to stop\n");
-        sleep(2);
-        
-        count++;
-    }
-}
+## Included
+- Responsive marketing website with service sections and product showcase
+- Product enquiry links and WhatsApp contact
+- Customer enquiry and repair booking forms
+- Local demo fallback using browser storage when Supabase is not configured
+- Supabase-ready data schema and authenticated admin request dashboard
+- Netlify deployment configuration
 
-// Function to simulate traffic light sequence using a do-while loop
-void trafficLightDoWhileLoop(int cycles) {
-    printf("\nSimulating traffic lights using DO-WHILE loop (%d cycles):\n", cycles);
-    
-    int count = 0;
-    do {
-        printf("\nCycle %d:\n", count + 1);
-        
-        // Red light
-        printf("RED - Stop\n");
-        sleep(3);
-        
-        // Red + Yellow
-        printf("RED + YELLOW - Prepare to go\n");
-        sleep(1);
-        
-        // Green light
-        printf("GREEN - Go\n");
-        sleep(4);
-        
-        // Yellow light
-        printf("YELLOW - Prepare to stop\n");
-        sleep(2);
-        
-        count++;
-    } while (count < cycles);
-}
+## Business details
+- **Business:** PatoTech Systems
+- **Location:** Old Batian Building, Ground Floor, opposite Q Spot Lounge, Nyeri Town
+- **Phone / WhatsApp:** 0725 096 952
 
-int main() {
-    int cycles;
-    
-    printf("Traffic Lights Simulation Program\n");
-    printf("Enter number of cycles to simulate: ");
-    scanf("%d", &cycles);
-    
-    // Simulate using all three loop types
-    trafficLightForLoop(cycles);
-    trafficLightWhileLoop(cycles);
-    trafficLightDoWhileLoop(cycles);
-    
-    printf("\nTraffic light simulation complete!\n");
-    return 0;
-}
+## Run locally
+Open `index.html` in a browser, or serve the folder with a local static web server. The marketing pages work without a backend. In demo mode, submitted requests are stored only in that browser and the site opens WhatsApp so the visitor can contact the business. Demo submissions are not sent to a central database.
+
+## Connect Supabase
+1. Create a Supabase project.
+2. Open **SQL Editor** and run `supabase/schema.sql`.
+3. In `app.js`, set `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+4. In `admin.js`, set the same project URL and anon key.
+5. Create an admin account in Supabase Authentication.
+6. Open `/admin.html` and sign in.
+
+Only the Supabase **anon/public** key belongs in frontend code. Never publish a service-role key. Review and tighten the sample authenticated-user RLS policies to your own admin-role model before handling real customer data.
+
+## Deploy to Netlify
+Import this GitHub repository into Netlify and use the repository root as the publish directory. No build command is required. The included `netlify.toml` configures static publishing and the /admin route.
+
+## Important production notes
+- Product images are illustrative image links; confirm actual stock, specifications and prices before advertising an item.
+- Add your own approved product photographs and logo before launch.
+- The admin dashboard currently lists incoming enquiries and repair requests. Product inventory, quotations, receipts and sales tables are included in the database foundation for the next development phase.
+- Test forms, privacy notices, authentication and RLS policies before collecting live customer data.
