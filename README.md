@@ -1,38 +1,37 @@
 # PatoTech Systems Website
 
-Responsive business website for PatoTech Systems, Nyeri, Kenya.
+The website frontend is a **single self-contained HTML file**: `index.html`. Its CSS and JavaScript, including the repair booking form and admin dashboard, are embedded in that file.
 
 ## Included
-- Responsive marketing website with service sections and product showcase
-- Product enquiry links and WhatsApp contact
-- Customer enquiry and repair booking forms
-- Local demo fallback using browser storage when Supabase is not configured
-- Supabase-ready data schema and authenticated admin request dashboard
-- Netlify deployment configuration
+- Responsive PatoTech Systems business website
+- Service and illustrative product image sections
+- WhatsApp enquiries and product enquiries
+- Repair booking form
+- Customer enquiry form
+- Admin sign-in and request dashboard (Supabase)
+- Supabase database schema in `supabase/schema.sql`
 
 ## Business details
-- **Business:** PatoTech Systems
-- **Location:** Old Batian Building, Ground Floor, opposite Q Spot Lounge, Nyeri Town
-- **Phone / WhatsApp:** 0725 096 952
+- PatoTech Systems
+- Old Batian Building, Ground Floor, opposite Q Spot Lounge, Nyeri Town
+- Phone / WhatsApp: 0725 096 952
 
-## Run locally
-Open `index.html` in a browser, or serve the folder with a local static web server. The marketing pages work without a backend. In demo mode, submitted requests are stored only in that browser and the site opens WhatsApp so the visitor can contact the business. Demo submissions are not sent to a central database.
+## Use the single HTML file
+Download or open `index.html` in a browser. The public website can be previewed without a backend. When Supabase is not configured, form submissions are saved only in the visitor's browser and a WhatsApp message is opened; they are not centrally stored.
 
-## Connect Supabase
+## Activate Supabase
 1. Create a Supabase project.
-2. Open **SQL Editor** and run `supabase/schema.sql`.
-3. In `app.js`, set `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-4. In `admin.js`, set the same project URL and anon key.
-5. Create an admin account in Supabase Authentication.
-6. Open `/admin.html` and sign in.
+2. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. Open `index.html` and search for `const SUPABASE_URL` and `const SUPABASE_ANON_KEY`. There are two sets of these constants in the embedded scripts: one for public forms and one for the admin panel. Add your project URL and anon/public key to both.
+4. Create an admin user in Supabase Authentication.
+5. Open the website and choose **Admin** in the footer to sign in.
 
-Only the Supabase **anon/public** key belongs in frontend code. Never publish a service-role key. Review and tighten the sample authenticated-user RLS policies to your own admin-role model before handling real customer data.
+Never put a Supabase service-role key in this public HTML file. The example authenticated-user database policies should be tightened to your own admin-role model before collecting real customer data.
 
-## Deploy to Netlify
-Import this GitHub repository into Netlify and use the repository root as the publish directory. No build command is required. The included `netlify.toml` configures static publishing and the /admin route.
+## Publish
+Import this GitHub repository into Netlify and set the publish directory to the repository root (`.`). No build command is required. The main site is served from `index.html`.
 
-## Important production notes
-- Product images are illustrative image links; confirm actual stock, specifications and prices before advertising an item.
-- Add your own approved product photographs and logo before launch.
-- The admin dashboard currently lists incoming enquiries and repair requests. Product inventory, quotations, receipts and sales tables are included in the database foundation for the next development phase.
-- Test forms, privacy notices, authentication and RLS policies before collecting live customer data.
+## Notes
+- Product images are illustrative online images, not a live stock feed. Confirm stock, specifications and prices before advertising products.
+- Replace the illustrative images with approved PatoTech photographs when available.
+- Product inventory, quotation generation and sales receipts are not yet implemented as interactive admin modules; the database schema provides starter tables for future development.
